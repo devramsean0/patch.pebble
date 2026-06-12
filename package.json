@@ -2,7 +2,9 @@
   "name": "patch.pebble",
   "author": "MakeAwesomeHappen",
   "version": "1.0.0",
-  "keywords": ["pebble-app"],
+  "keywords": [
+    "pebble-app"
+  ],
   "private": true,
   "dependencies": {},
   "pebble": {
@@ -28,5 +30,11 @@
     "resources": {
       "media": []
     }
+  },
+  "devDependencies": {
+    "pkts": "^0.3.0-beta.1"
+  },
+  "scripts": {
+    "build": "pkts build"
   }
 }
