@@ -30,17 +30,18 @@ GBitmap *qr_bitmap_create(const char *text, uint8_t module_size) {
     const int qr_size = qrcodegen_getSize(qrcode);
     const int quiet_zone = 4;
 
-    const int width =
+    const int width_unaligned =
         (qr_size + quiet_zone * 2) * module_size;
-    const int height = width;
+    const int height = width_unaligned;
 
 #if defined(PBL_COLOR)
+    const int width = width_unaligned;
     GBitmap *bitmap = gbitmap_create_blank(
         GSize(width, height),
         GBitmapFormat8Bit);
 
     if (!bitmap) {
-        APP_LOG(APP_LOG_LEVEL_ERROR, "Failed to create color bitmap");
+        APP_LOG(APP_LOG_LEVEL_ERROR, "Failed to create 8-bit bitmap");
         free(qrcode);
         free(temp);
         return NULL;
@@ -72,6 +73,9 @@ GBitmap *qr_bitmap_create(const char *text, uint8_t module_size) {
 
 #else
 
+    // Align width to 32 bits to avoid skewing on some platforms
+    const int width = ((width_unaligned + 31) / 32) * 32;
+
     GBitmap *bitmap = gbitmap_create_blank(
         GSize(width, height),
         GBitmapFormat1Bit);
@@ -94,7 +98,7 @@ GBitmap *qr_bitmap_create(const char *text, uint8_t module_size) {
                 continue;
             }
 
-            int sx = (x + quiet_zone) * module_size;
+            int sx = (x + quiet_zone) * module_size + (width - width_unaligned) / 2;
             int sy = (y + quiet_zone) * module_size;
 
             for (int py = 0; py < module_size; py++) {
@@ -105,7 +109,8 @@ GBitmap *qr_bitmap_create(const char *text, uint8_t module_size) {
                     uint8_t *byte =
                         &data[by * stride + (bx >> 3)];
 
-                    *byte &= ~(0x80 >> (bx & 7));
+                    // Pebble 1-bit is LSB-first: bit 0 is the leftmost pixel
+                    *byte &= ~(1 << (bx & 7));
                 }
             }
         }
