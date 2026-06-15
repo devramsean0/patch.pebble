@@ -1,0 +1,22 @@
+[
+    {
+        "type": "section",
+        "items": [
+            {
+                "type": "heading",
+                "defaultValue": "Patch Authentication"
+            },
+            {
+                "type": "input",
+                "messageKey": "patch_host",
+                "label": "Patch Host",
+                "defaultValue": "https://interns.hackclub.com"
+            },
+            {
+                "type": "input",
+                "messageKey": "oauth_client_id",
+                "label": "Oauth Client ID"
+            }
+        ]
+    }
+]

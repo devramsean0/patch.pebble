@@ -6,7 +6,9 @@
     "pebble-app"
   ],
   "private": true,
-  "dependencies": {},
+  "dependencies": {
+    "@rebble/clay": "^1.0.10"
+  },
   "pebble": {
     "displayName": "patch.pebble",
     "uuid": "597210fe-a200-4df4-8b02-931396067956",
@@ -25,11 +27,15 @@
       "watchface": false
     },
     "messageKeys": [
-      "dummy"
+      "REQUEST",
+      "AUTH_COMPLETE_URL"
     ],
     "resources": {
       "media": []
-    }
+    },
+    "capabilities": [
+      "configurable"
+    ]
   },
   "devDependencies": {
     "pkts": "^0.3.0-beta.1"

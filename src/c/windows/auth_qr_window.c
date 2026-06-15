@@ -3,6 +3,7 @@
 static Window *s_window;
 static BitmapLayer *s_bitmap_layer;
 static GBitmap *s_qr_bitmap;
+static char s_url[256];
 
 static void window_load(Window *window) {
   Layer *window_layer = window_get_root_layer(window);
@@ -18,7 +19,7 @@ static void window_load(Window *window) {
   
   // Create the QR code bitmap
   s_qr_bitmap = qr_bitmap_create(
-    "https://example.com",
+    s_url,
     4
   );
 
@@ -36,7 +37,8 @@ static void window_unload(Window *window) {
   gbitmap_destroy(s_qr_bitmap);
 }
 
-void auth_qr_window_push(void) {
+void auth_qr_window_push(const char *url) {
+    snprintf(s_url, sizeof(s_url), "%s", url);
     if(!s_window) {
         s_window = window_create();
         if (!s_window) {
